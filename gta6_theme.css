@@ -1,0 +1,450 @@
+/* Free City Hustler — Sleek Modern Open-World UI & HUD Theme
+ * Inspired by modern Vice-sunset / next-gen open-world aesthetics without looking like a copycat.
+ * Keeps world 2D/WebGL2 graphics 100% intact and zero-lag (no heavy full-screen blur on gameplay).
+ */
+:root {
+  --acc: #ff5e7e;
+  --acc2: #38e8ff;
+  --bg: rgba(11, 14, 24, 0.90);
+  --line: rgba(255, 255, 255, 0.14);
+  --text: #f3f6fb;
+  --muted: #a6b4cc;
+  --good: #3ef0a8;
+  --bad: #ff4d6d;
+  --blue: #38e8ff;
+}
+
+/* Loading screen: clean dark atmosphere over the live generated map preview */
+#loading {
+  background: radial-gradient(circle at 50% 45%, rgba(16, 22, 38, 0.86), rgba(6, 8, 14, 0.97)) !important;
+}
+
+/* Title screen: TRANSPARENT so the real live game world (cars, pedestrians, city lights) plays behind it! */
+#title {
+  background: radial-gradient(ellipse 72% 68% at 50% 48%, rgba(6, 9, 16, 0.18) 0%, rgba(6, 9, 16, 0.68) 100%) !important;
+}
+
+.logo {
+  font-family: "Barlow Condensed", Impact, "Arial Black", sans-serif !important;
+  letter-spacing: 4px !important;
+  transform: skew(-6deg) !important;
+  text-shadow: 0 5px 0 rgba(0, 0, 0, 0.85), 0 0 28px rgba(255, 94, 126, 0.35) !important;
+}
+
+.logo span {
+  background: linear-gradient(95deg, #ff5e7e 0%, #ff9f5a 52%, #38e8ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 0 !important;
+  filter: drop-shadow(0 3px 0 rgba(8, 10, 18, 0.92));
+}
+
+.sub {
+  color: #d6f4ff !important;
+  letter-spacing: 5px !important;
+  font-weight: 700 !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85) !important;
+}
+
+.bar {
+  background: rgba(255, 255, 255, 0.10) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  height: 7px !important;
+}
+
+.bar i {
+  background: linear-gradient(90deg, #ff5e7e, #ff9f5a, #38e8ff) !important;
+}
+
+/* Sleek glassmorphic menu & UI buttons */
+.menu button, .btn {
+  background: rgba(12, 16, 28, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  transition: transform .12s ease, background .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+
+.menu button:hover, .btn:hover, .menu button.kf {
+  background: linear-gradient(125deg, #ff5e7e, #ff8f5a) !important;
+  color: #0e0a12 !important;
+  border-color: rgba(255, 160, 140, 0.8) !important;
+  box-shadow: 0 8px 24px rgba(255, 94, 126, 0.36);
+}
+
+/* Panels, Settings, Pause Menu, Map, Buildbar */
+.panel, #buildbar {
+  background: rgba(10, 13, 22, 0.93) !important;
+  border: 1px solid rgba(56, 232, 255, 0.28) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 94, 126, 0.12) inset !important;
+}
+
+.panel h2 {
+  background: linear-gradient(90deg, #ff5e7e, #ffb067, #38e8ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 2.5px !important;
+}
+
+.ptabs .btn.on {
+  background: linear-gradient(125deg, #ff5e7e, #ff8f5a) !important;
+  color: #0e0a12 !important;
+  border-color: transparent !important;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  transition: border-color .15s ease, background .15s ease;
+}
+
+.card:hover {
+  border-color: rgba(56, 232, 255, 0.38) !important;
+  background: rgba(255, 255, 255, 0.055) !important;
+}
+
+.kbd {
+  border-color: rgba(56, 232, 255, 0.42) !important;
+  background: rgba(56, 232, 255, 0.10) !important;
+  color: #e4fbff !important;
+}
+
+/* ── Realistic Smartphone Chassis & UX ────────────────────────────────── */
+#panel.panel, #panel.fch-g6-panel {
+  max-height: 90vh !important;
+  overflow-y: auto !important;
+  box-sizing: border-box !important;
+}
+#panel:has(#mapwrap) {
+  width: min(1080px, 95vw) !important;
+  max-width: 95vw !important;
+}
+.fch-map-key-item:hover {
+  background: rgba(255, 105, 180, 0.16);
+}
+#panel:has(.fch-phone) {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  width: min(410px, 94vw) !important;
+  overflow: visible !important;
+}
+#panel:has(.fch-phone) > .close {
+  right: 12px;
+  top: 10px;
+  z-index: 10;
+  border-radius: 99px !important;
+  background: rgba(255, 255, 255, 0.10) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+.fch-phone {
+  position: relative;
+  width: min(395px, 94vw);
+  margin: 0 auto;
+  border-radius: 36px;
+  padding: 10px 10px 8px;
+  background: linear-gradient(165deg, #272c3a 0%, #10131c 50%, #1c202c 100%);
+  border: 3px solid #4b5563;
+  box-shadow:
+    0 28px 80px rgba(0, 0, 0, 0.88),
+    0 0 0 1px rgba(255, 255, 255, 0.16) inset,
+    0 0 36px rgba(56, 232, 255, 0.14);
+}
+.fch-phone::before {
+  content: ""; position: absolute; right: -6px; top: 110px; width: 3px; height: 48px;
+  background: #6b7280; border-radius: 3px;
+}
+.fch-phone::after {
+  content: ""; position: absolute; right: -6px; top: 170px; width: 3px; height: 74px;
+  background: #6b7280; border-radius: 3px;
+}
+.fch-and-screen {
+  border-radius: 26px;
+  overflow: hidden;
+  background: linear-gradient(165deg, #1b0c2e 0%, #0a1426 58%, #1d0c24 100%);
+  border: 1px solid rgba(255,255,255,0.1);
+  display: flex; flex-direction: column;
+  height: 600px;
+}
+.fch-punch {
+  width: 13px; height: 13px; margin: 6px auto 2px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #38e8ff, #05070b 65%);
+  box-shadow: 0 0 0 2px #090b10;
+}
+.fch-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(240, 246, 255, 0.92);
+  padding: 2px 14px 6px;
+  letter-spacing: .3px;
+}
+.fch-and-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 8px; padding: 14px 10px;
+}
+.fch-and-app {
+  display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer;
+  background: transparent; border: 0; color: #f1f5f9; font-size: 10.5px; font-weight: 600; padding: 2px;
+}
+.fch-and-app i {
+  width: 48px; height: 48px; border-radius: 15px; display: flex; align-items: center; justify-content: center;
+  font-style: normal; font-size: 22px; box-shadow: 0 6px 16px rgba(0,0,0,0.45);
+  transition: transform .12s ease;
+}
+.fch-and-app:hover i { transform: scale(1.08); }
+.fch-and-nav {
+  display: flex; justify-content: space-around; align-items: center;
+  padding: 8px 14px 6px; background: rgba(4, 6, 12, 0.85);
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.fch-and-nav button {
+  background: transparent; border: 0; color: rgba(255,255,255,0.78); font-size: 16px;
+  padding: 4px 18px; cursor: pointer; border-radius: 12px;
+}
+.fch-and-nav button:hover { background: rgba(255,255,255,0.12); color: #fff; }
+
+.fch-appbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 4px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.fch-appbar h2 {
+  margin: 0 !important;
+  font-size: 18px !important;
+  letter-spacing: 1.5px !important;
+}
+.fch-carrier {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  color: #38e8ff;
+}
+.fch-back {
+  background: rgba(56, 232, 255, 0.14);
+  border: 1px solid rgba(56, 232, 255, 0.35);
+  color: #dffbff;
+  border-radius: 99px;
+  padding: 4px 11px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.fch-back:hover { background: #38e8ff; color: #08121a; }
+
+.fch-screen {
+  margin-top: 8px;
+  max-height: 60vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 2px;
+}
+
+/* Realistic App Grid Tiles */
+.fch-phone .x222g {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(200, 214, 235, 0.6);
+  margin: 10px 2px 6px;
+}
+.fch-phone .x222a {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 8px !important;
+}
+.fch-phone .x222a button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 4px !important;
+  border-radius: 16px !important;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.03)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: .2px !important;
+  text-transform: none !important;
+  color: #eef4ff !important;
+}
+.fch-phone .x222a button span {
+  font-size: 21px;
+  line-height: 1.1;
+}
+.fch-phone .x222a button em {
+  position: absolute;
+  top: 4px;
+  right: 5px;
+  font-style: normal;
+  background: #ff3b5c;
+  color: #fff;
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 99px;
+  box-shadow: 0 2px 6px rgba(255, 59, 92, 0.5);
+}
+.fch-phone .x222a button:hover {
+  transform: translateY(-2px);
+  border-color: #38e8ff !important;
+  background: linear-gradient(155deg, rgba(56, 232, 255, 0.25), rgba(255, 94, 126, 0.2)) !important;
+  color: #fff !important;
+}
+
+.fch-homebar {
+  padding-top: 10px;
+  display: flex;
+  justify-content: center;
+  cursor: pointer;
+}
+.fch-homebar i {
+  display: block;
+  width: 110px;
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.36);
+}
+
+/* ── GTA 6 Vice-Purple Settings & Pause Menu (Images 1-3) ─────────────── */
+.fch-g6-panel {
+  background:
+    radial-gradient(circle at 85% 90%, rgba(255, 92, 168, 0.25), transparent 55%),
+    linear-gradient(155deg, #4b1d52 0%, #6d2666 48%, #3c1747 100%) !important;
+  border: 1px solid rgba(255, 160, 220, 0.25) !important;
+  color: #fff !important;
+  position: relative;
+  overflow: hidden;
+}
+.fch-g6-palms {
+  position: absolute; right: 16px; bottom: 0; width: 280px; height: 190px;
+  pointer-events: none; opacity: 0.22;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 190'%3E%3Cpath fill='%23000' d='M180 190c2-42 8-76 16-98-18 6-36 18-48 32 8-20 22-34 42-42-22-4-42 0-58 10 14-14 34-22 56-20-16-14-34-20-52-18 18-8 38-6 56 6-4-18-14-32-28-42 16 4 28 16 34 34 8-16 20-26 36-30-14 10-22 22-26 36 18-10 38-12 54-4-18 2-36 8-50 20 20-2 38 6 52 20-18-8-38-10-56-4 18 10 32 26 38 46-12-16-28-28-46-34-8 24-12 58-12 96z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-size: contain; background-position: right bottom;
+}
+.fch-g6-top {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  margin-bottom: 10px; position: relative; z-index: 2;
+}
+.fch-g6-brand {
+  font-family: "Barlow Condensed", Impact, sans-serif;
+  font-size: 26px; font-weight: 900; letter-spacing: 2px; color: #fff; text-transform: uppercase;
+}
+.fch-g6-meta {
+  display: flex; align-items: center; gap: 10px; font-size: 12px; text-align: right; color: #f6e7ff;
+}
+.fch-g6-tabs {
+  display: flex; align-items: center; gap: 4px; flex-wrap: wrap;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  padding-bottom: 8px; margin-bottom: 14px; position: relative; z-index: 2;
+}
+.fch-g6-tabs .bumper {
+  padding: 2px 7px; border-radius: 5px; background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.28); font-size: 10.5px; font-weight: 800; color: #fff;
+}
+.fch-g6-tabs button {
+  background: transparent; border: 0; color: rgba(255, 255, 255, 0.78);
+  padding: 5px 12px; font-size: 12.5px; font-weight: 800; letter-spacing: .9px;
+  text-transform: uppercase; cursor: pointer; border-radius: 3px;
+}
+.fch-g6-tabs button.on, .fch-g6-tabs button:hover {
+  background: #ffffff; color: #36133e;
+}
+.fch-g6-split {
+  display: grid; grid-template-columns: 1.25fr 0.9fr; gap: 22px; position: relative; z-index: 2;
+}
+@media (max-width: 700px) { .fch-g6-split { grid-template-columns: 1fr; } }
+.fch-g6-list { max-height: 52vh; overflow-y: auto; padding-right: 6px; }
+.fch-g6-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+  cursor: pointer; font-size: 14px; font-weight: 600; color: #f7ebff;
+  transition: background .1s;
+}
+.fch-g6-item:hover, .fch-g6-item.sel {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.14));
+  color: #210b29;
+}
+.fch-g6-toggle {
+  width: 36px; height: 18px; border-radius: 99px; background: rgba(0,0,0,0.35);
+  border: 1px solid rgba(255,255,255,0.4); position: relative; display: inline-block; vertical-align: middle;
+}
+.fch-g6-toggle.on { background: #ff69b4; border-color: #ff9ed2; }
+.fch-g6-toggle i {
+  position: absolute; top: 2px; left: 2px; width: 12px; height: 12px;
+  border-radius: 50%; background: #fff; transition: left .15s;
+}
+.fch-g6-toggle.on i { left: 20px; }
+.fch-g6-slider {
+  width: 110px; height: 6px; border-radius: 4px; background: rgba(0,0,0,0.35);
+  display: inline-block; overflow: hidden; vertical-align: middle; margin-right: 8px;
+}
+.fch-g6-slider b { display: block; height: 100%; background: #ff69b4; }
+.fch-g6-desc {
+  border-left: 1px solid rgba(255, 255, 255, 0.18); padding-left: 18px;
+}
+.fch-g6-desc h3 { margin: 0 0 8px; color: #fff; font-size: 16px; letter-spacing: 1px; text-transform: uppercase; }
+.fch-g6-desc p { margin: 0; color: rgba(255, 255, 255, 0.85); font-size: 13.5px; line-height: 1.5; }
+.fch-g6-foot {
+  display: flex; justify-content: flex-end; gap: 14px; margin-top: 14px;
+  font-size: 11.5px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.86); position: relative; z-index: 2;
+}
+.fch-g6-foot span b {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 18px; height: 18px; border-radius: 50%; background: #fff; color: #36133e;
+  font-size: 10px; margin-left: 4px;
+}
+
+/* ── GTA 6 Loadout Cards Overlay (Image 4) ────────────────────────────── */
+#fch-loadout {
+  position: fixed; inset: 0; z-index: 65; display: none;
+  background: rgba(8, 6, 16, 0.45);
+  backdrop-filter: blur(5px);
+  flex-direction: column; align-items: center; justify-content: center;
+  pointer-events: auto;
+}
+#fch-loadout.open { display: flex; }
+.fch-lo-cash {
+  position: fixed; top: 18px; right: 24px; text-align: right;
+  font-family: "Barlow Condensed", Impact, sans-serif;
+  font-size: 24px; font-weight: 900; color: #fff; text-shadow: 0 2px 8px #000;
+}
+.fch-lo-cash span { display: block; font-size: 14px; color: #3ef0a8; }
+.fch-lo-tabs {
+  display: flex; gap: 6px; margin-bottom: 18px;
+}
+.fch-lo-tabs button {
+  padding: 6px 18px; border-radius: 6px; border: 0; font-size: 13px; font-weight: 800;
+  letter-spacing: 1px; text-transform: uppercase; cursor: pointer;
+  background: rgba(15, 18, 30, 0.78); color: #cbd5e1;
+}
+.fch-lo-tabs button.on { background: #fff; color: #111; }
+.fch-lo-grid {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; max-width: 720px;
+}
+.fch-lo-card {
+  width: 122px; padding: 14px 10px 10px; border-radius: 12px; cursor: pointer;
+  background: rgba(14, 16, 28, 0.76); border: 1.5px solid rgba(255, 255, 255, 0.16);
+  text-align: center; color: #fff; transition: transform .12s, border-color .12s, background .12s;
+}
+.fch-lo-card:hover, .fch-lo-card.eq {
+  transform: translateY(-3px); border-color: #ff69b4;
+  background: rgba(45, 20, 56, 0.88); box-shadow: 0 10px 28px rgba(255, 92, 168, 0.3);
+}
+.fch-lo-card .ico { font-size: 30px; line-height: 1.2; margin-bottom: 6px; }
+.fch-lo-card .nm { font-size: 11.5px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; }
+.fch-lo-card .st {
+  margin-top: 6px; display: inline-block; padding: 2px 10px; border-radius: 4px;
+  font-size: 10px; font-weight: 800; background: rgba(255, 255, 255, 0.15); color: #e2e8f0;
+}
+.fch-lo-card.eq .st { background: #ff69b4; color: #18081e; }
